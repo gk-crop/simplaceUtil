@@ -4,12 +4,18 @@
 \alias{fetchSimVariablesFromWebsite}
 \title{Fetches the SimVariables table for a SimComponent from Simplace Website}
 \usage{
-fetchSimVariablesFromWebsite(class, version = "current")
+fetchSimVariablesFromWebsite(
+  class,
+  version = "current",
+  alternative_url = NULL
+)
 }
 \arguments{
 \item{class}{class name of the SimComponent}
 
 \item{version}{Use \code{current}, \code{trunk} or numeric version \verb{#.#}}
+
+\item{alternative_url}{Alternative URL for \verb{https://simplace.net/doc/}}
 }
 \value{
 a data.frame with the SimVariables

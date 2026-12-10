@@ -4,12 +4,14 @@
 \alias{fetchDescriptionFromWebsite}
 \title{Fetches the Description (as HTML source code) of a SimComponent from Simplace Website}
 \usage{
-fetchDescriptionFromWebsite(class, version = "current")
+fetchDescriptionFromWebsite(class, version = "current", alternative_url = NULL)
 }
 \arguments{
 \item{class}{class name of the SimComponent}
 
 \item{version}{Use \code{current}, \code{trunk} or numeric version \verb{#.#}}
+
+\item{alternative_url}{Alternative URL for \verb{https://simplace.net/doc/}}
 }
 \value{
 string with the description text (including HTML tags)

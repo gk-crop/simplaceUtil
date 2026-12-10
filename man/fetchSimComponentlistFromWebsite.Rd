@@ -4,10 +4,12 @@
 \alias{fetchSimComponentlistFromWebsite}
 \title{Fetches the list of SimComponents from the Simplace Website}
 \usage{
-fetchSimComponentlistFromWebsite(version = "current")
+fetchSimComponentlistFromWebsite(version = "current", alternative_url = NULL)
 }
 \arguments{
 \item{version}{Use \code{current}, \code{trunk} or numeric version \verb{#.#}}
+
+\item{alternative_url}{Alternative URL for \verb{https://simplace.net/doc/}}
 }
 \value{
 character vector with the class names of all SimComponents

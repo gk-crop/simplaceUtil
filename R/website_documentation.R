@@ -23,12 +23,14 @@ versionDir <- function(version="current") {
 #'
 #' @param class class name of the SimComponent
 #' @param version Use `current`, `trunk` or numeric version `#.#`
+#' @param alternative_url Alternative URL for `https://simplace.net/doc/`
 #' @return a data.frame with the SimVariables
 #' @export
-fetchSimVariablesFromWebsite <- function(class, version="current") {
+fetchSimVariablesFromWebsite <- function(class, version="current", alternative_url = NULL) {
   tryCatch({
     vs <- versionDir(version)
-    url <- paste0("https://simplace.net/doc/",vs,"simplace_modules/",gsub(".","/",class,fixed=TRUE),".html")
+    baseurl <- ifelse(is.null(alternative_url), "https://simplace.net/doc/", alternative_url)
+    url <- paste0(baseurl,vs,"simplace_modules/",gsub(".","/",class,fixed=TRUE),".html")
     h <- xml2::read_html(url)
     vars <- xml2::xml_find_all(h,"//table[contains(@class,'simvariable')]/tbody/tr")
 
@@ -68,13 +70,14 @@ fetchSimVariablesFromWebsite <- function(class, version="current") {
 #'
 #' @param class class name of the SimComponent
 #' @param version Use `current`, `trunk` or numeric version `#.#`
+#' @param alternative_url Alternative URL for `https://simplace.net/doc/`
 #' @return  string with the description text (including HTML tags)
 #' @export
-fetchDescriptionFromWebsite <- function(class, version="current") {
+fetchDescriptionFromWebsite <- function(class, version = "current", alternative_url = NULL) {
   tryCatch({
     vs <- versionDir(version)
-
-    url <- paste0("https://simplace.net/doc/",vs,"simplace_modules/",gsub(".","/",class,fixed=TRUE),".html")
+    baseurl <- ifelse(is.null(alternative_url), "https://simplace.net/doc/", alternative_url)
+    url <- paste0(baseurl, vs,"simplace_modules/",gsub(".","/",class,fixed=TRUE),".html")
     h <- xml2::read_html(url)
     desc <- xml2::xml_find_all(h,"//section[@id='class-description']//div[contains(@class,'block')]") |> as.character()
     desc
@@ -87,12 +90,14 @@ fetchDescriptionFromWebsite <- function(class, version="current") {
 #' Fetches the list of SimComponents from the Simplace Website
 #'
 #' @param version Use `current`, `trunk` or numeric version `#.#`
+#' @param alternative_url Alternative URL for `https://simplace.net/doc/`
 #' @return character vector with the class names of all SimComponents
 #' @export
-fetchSimComponentlistFromWebsite <- function(version = "current") {
+fetchSimComponentlistFromWebsite <- function(version = "current", alternative_url=NULL) {
   tryCatch({
     vs <- versionDir(version)
-    h <- xml2::read_html(paste0("https://simplace.net/doc/",vs,"simplace_modules/"))
+    baseurl <- ifelse(is.null(alternative_url), "https://simplace.net/doc/", alternative_url)
+    h <- xml2::read_html(paste0(baseurl, vs,"simplace_modules/"))
     xml2::xml_find_all(h, "//div[contains(@class,'summary-table')]//div[contains(@class,'col-first')]//a") |>
       xml2::xml_text()
     }  ,

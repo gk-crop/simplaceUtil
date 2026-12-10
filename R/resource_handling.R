@@ -54,7 +54,7 @@ createResourceStubsFromCsv <- function(filename, id,
   }
   intf <- paste0('<interface id="',id,'_file" type="CSV">',"\n",
                  '  <poolsize>100</poolsize>',"\n",
-                 '  <divider>',sep,'</divider',"\n",
+                 '  <divider>',sep,'</divider>',"\n",
                  '  <filename>',filename,'</filename>',"\n",
                  '</interface>',"\n")
 

@@ -1,3 +1,7 @@
+Version 0.9.2
+* fix incomplete xml tag in interface creation
+* documentation can now be fetched from an alternative url
+
 Version 0.9.1
 * added functions to format solution and project file
 * writes xml attributes in a consistent order when modifying solutions
